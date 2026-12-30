@@ -1,8 +1,18 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="Middleware vCWAF cho Traefik: Middleware Traefik chặn yêu cầu bị HiTechCloud vCWAF kết luận là tấn công"></p>
 
-# Plugin Traefik HiTechCloud vCWAF
+# Middleware vCWAF cho Traefik
 
-Plugin này là middleware cho Traefik, dùng để phát hiện và chặn các request độc hại dựa trên engine [HiTechCloud vCWAF](https://hitechwaf.vn/).
+[English](README.md) · **Tiếng Việt**
+
+Plugin Traefik này gửi từng yêu cầu của router tới bộ phát hiện [HiTechCloud vCWAF](https://github.com/hitechcloudvn/HiTechCloud_vCWAF). Yêu cầu tấn công nhận mã trạng thái do bộ phát hiện đưa ra và nội dung JSON có mã sự kiện, yêu cầu sạch đi tiếp tới dịch vụ.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/traefik-hitechcloud-vcwaf-vi.pptx), [PDF](docs/presentation/traefik-hitechcloud-vcwaf-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Middleware hoạt động thế nào: Kiểm từng yêu cầu; Trả lời chặn dạng JSON; Nhóm kết nối; Website vẫn chạy"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Router → Plugin → Kết luận → Dịch vụ"></p>
 
 ## Chuẩn bị HiTechCloud vCWAF
 Engine phát hiện của HiTechCloud vCWAF mặc định cung cấp dịch vụ qua Unix socket. Ta cần chuyển sang TCP để plugin t1k có thể gọi được.
@@ -97,3 +107,7 @@ http:
         hitechcloud-vcwaf:
           addr: hitechcloud-vcwaf-detector.hitechcloud-vcwaf:8000 # địa chỉ engine phát hiện HiTechCloud vCWAF
 ```
+
+## Tài liệu dự án
+
+[Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md)
