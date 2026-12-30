@@ -1,8 +1,18 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="vCWAF middleware for Traefik: Traefik middleware that blocks requests flagged by HiTechCloud vCWAF"></p>
 
-# Traefik Plugin HiTechCloud vCWAF
+# vCWAF middleware for Traefik
 
-This plugin is a middleware for Traefik that detects and blocks malicious requests based on the [HiTechCloud vCWAF](https://hitechwaf.vn/) engine.
+**English** · [Tiếng Việt](README.vi.md)
+
+This Traefik plugin sends each request on a router to the [HiTechCloud vCWAF](https://github.com/hitechcloudvn/HiTechCloud_vCWAF) detector. Attacks are answered with the status code from the detector and a JSON body with the event ID, clean requests continue to the service.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/traefik-hitechcloud-vcwaf-en.pptx), [PDF](docs/presentation/traefik-hitechcloud-vcwaf-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="How the middleware works: Check per request; JSON block page; Connection pool; Site stays up"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Router → Plugin → Verdict → Service"></p>
 
 ## HiTechCloud vCWAF Prepare
 The detection engine of HiTechCloud vCWAF provides services by default via Unix socket. We need to modify it to use TCP, so it can be called by the t1k plugin.
@@ -97,3 +107,7 @@ http:
         hitechcloud-vcwaf:
           addr: hitechcloud-vcwaf-detector.hitechcloud-vcwaf:8000 # HiTechCloud vCWAF detection engine address
 ```
+
+## Project documents
+
+[Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md)
